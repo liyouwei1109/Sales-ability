@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>你适合做销售吗？｜销售适配度专业测评</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #0c0c1d 0%, #1a1a3e 30%, #2d1b4e 60%, #1a1a3e 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        /* 星空背景 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+                radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.6), transparent),
+                radial-gradient(2px 2px at 160px 30px, #ddd, transparent),
+                radial-gradient(1px 1px at 200px 60px, #fff, transparent),
+                radial-gradient(2px 2px at 50px 120px, rgba(255,255,255,0.7), transparent),
+                radial-gradient(1px 1px at 100px 150px, #fff, transparent),
+                radial-gradient(2px 2px at 250px 100px, rgba(255,255,255,0.5), transparent),
+                radial-gradient(1px 1px at 300px 50px, #fff, transparent);
+            background-size: 350px 200px;
+            animation: twinkle 8s ease-in-out infinite alternate;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+            100% { opacity: 0.3; }
+        }
+
+        .container {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 20px 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ====== 首页 ====== */
+        .page-start {
+            text-align: center;
+            padding: 60px 20px 40px;
+        }
+
+        .page-start .icon-top {
+            font-size: 64px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .page-start h1 {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f8d56e, #f0a35e, #e87461);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .page-start .subtitle {
+            font-size: 18px;
+            color: #c0b3d9;
+            margin-bottom: 36px;
+            line-height: 1.6;
+        }
+
+        .intro-box {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 32px 28px;
+            text-align: left;
+            margin-bottom: 36px;
+            backdrop-filter: blur(10px);
+        }
+
+        .intro-box h3 {
+            font-size: 18px;
+            color: #f8d56e;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .intro-box .dimension-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .intro-box .dimension-tags span {
+            background: linear-gradient(135deg, rgba(248,213,110,0.15), rgba(232,116,97,0.15));
+            border: 1px solid rgba(248,213,110,0.3);
+            border-radius: 30px;
+            padding: 8px 18px;
+            font-size: 14px;
+            color: #f0c96e;
+        }
+
+        .intro-box p {
+            font-size: 14px;
+            color: #a09ab5;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 36px;
+        }
+
+        .info-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 20px 12px;
+            text-align: center;
+        }
+
+        .info-card .ic-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .info-card .ic-num {
+            font-size: 22px;
+            font-weight: 700;
+            color: #f8d56e;
+        }
+
+        .info-card .ic-label {
+            font-size: 12px;
+            color: #9990b0;
+            margin-top: 4px;
+        }
+
+        .btn-start {
+            display: inline-block;
+            padding: 18px 64px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a2e;
+            background: linear-gradient(135deg, #f8d56e, #f0a35e, #e87461);
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 30px rgba(248,213,110,0.3);
+            letter-spacing: 2px;
+        }
+
+        .btn-start:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(248,213,110,0.45);
+        }
+
+        /* ====== 测评页 ====== */
+        .page-quiz {
+            display: none;
+        }
+
+        .progress-section {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 16px 0;
+            background: rgba(12,12,29,0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .progress-info .dim-label {
+            color: #f0c96e;
+            font-weight: 600;
+        }
+
+        .progress-info .q-count {
+            color: #9990b0;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f8d56e, #e87461);
+            border-radius: 3px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .question-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 24px;
+            padding: 36px 28px;
+            margin: 24px 0;
+            backdrop-filter: blur(10px);
+            animation: fadeUp 0.5s ease;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-card .q-number {
+            font-size: 13px;
+            color: #f0c96e;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .question-card .q-text {
+            font-size: 19px;
+            font-weight: 600;
+            color: #f0f0f0;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 20px;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 14px;
+            background: rgba(255,255,255,0.03);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 15px;
+            color: #c8c0dd;
+        }
+
+        .option-btn:hover {
+            background: rgba(248,213,110,0.08);
+            border-color: rgba(248,213,110,0.3);
+        }
+
+        .option-btn.selected {
+            background: linear-gradient(135deg, rgba(248,213,110,0.15), rgba(232,116,97,0.12));
+            border-color: #f0c96e;
+            color: #f8d56e;
+        }
+
+        .option-btn .opt-circle {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s;
+        }
+
+        .option-btn.selected .opt-circle {
+            border-color: #f0c96e;
+            background: #f0c96e;
+        }
+
+        .option-btn.selected .opt-circle::after {
+            content: '✓';
+            font-size: 13px;
+            color: #1a1a2e;
+            font-weight: 700;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 24px;
+            gap: 12px;
+        }
+
+        .btn-prev, .btn-next, .btn-submit {
+            padding: 14px 32px;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .btn-prev {
+            background: rgba(255,255,255,0.08);
+            color: #b0a8c8;
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .btn-prev:hover {
+            background: rgba(255,255,255,0.12);
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #f8d56e, #e87461);
+            color: #1a1a2e;
+            flex: 1;
+            max-width: 200px;
+        }
+
+        .btn-next:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(248,213,110,0.3);
+        }
+
+        .btn-next:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #f8d56e, #f0a35e, #e87461);
+            color: #1a1a2e;
+            flex: 1;
+            font-size: 18px;
+            letter-spacing: 2px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(248,213,110,0.4);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* ====== 加载页 ====== */
+        .page-loading {
+            display: none;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .loading-spinner {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+
+        .loading-spinner::before,
+        .loading-spinner::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+        }
+
+        .loading-spinner::before {
+            width: 100%;
+            height: 100%;
+            border: 3px solid rgba(248,213,110,0.15);
+            border-top-color: #f8d56e;
+            animation: spin 1s linear infinite;
+        }
+
+        .loading-spinner::after {
+            width: 60%;
+            height: 60%;
+            top: 20%;
+            left: 20%;
+            border: 3px solid rgba(232,116,97,0.15);
+            border-bottom-color: #e87461;
+            animation: spin 0.8s linear infinite reverse;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 20px;
+            color: #c0b3d9;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .loading-steps {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #8880a0;
+        }
+
+        .loading-steps .step {
+            margin: 8px 0;
+            opacity: 0;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* ====== 结果页 ====== */
+        .page-result {
+            display: none;
+            animation: fadeUp 0.8s ease;
+        }
+
+        .result-header {
+            text-align: center;
+            padding: 40px 20px 30px;
+        }
+
+        .result-header .type-icon {
+            font-size: 72px;
+            margin-bottom: 16px;
+        }
+
+        .result-header .type-label {
+            display: inline-block;
+            padding: 6px 24px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .result-header h2 {
+            font-size: 30px;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 8px;
+        }
+
+        .result-header .type-subtitle {
+            font-size: 16px;
+            color: #a09ab5;
+            line-height: 1.6;
+        }
+
+        /* 分数卡片 */
+        .score-overview {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 24px 0;
+        }
+
+        .score-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 24px 20px;
+            text-align: center;
+        }
+
+        .score-card .sc-value {
+            font-size: 36px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f8d56e, #e87461);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .score-card .sc-label {
+            font-size: 13px;
+            color: #9990b0;
+            margin-top: 4px;
+        }
+
+        /* 雷达图 */
+        .radar-section {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 24px;
+            padding: 32px 20px;
+            margin: 24px 0;
+            text-align: center;
+        }
+
+        .radar-section h3 {
+            font-size: 20px;
+            color: #f8d56e;
+            margin-bottom: 24px;
+        }
+
+        .radar-chart {
+            max-width: 360px;
+            margin: 0 auto 24px;
+        }
+
+        .radar-chart canvas {
+            width: 100% !important;
+            height: auto !important;
+        }
+
+        /* 维度详情 */
+        .dimension-details {
+            margin: 24px 0;
+        }
+
+        .dimension-details h3 {
+            font-size: 20px;
+            color: #f8d56e;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .dim-item {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 18px;
+            padding: 24px 20px;
+            margin-bottom: 14px;
+        }
+
+        .dim-item .dim-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .dim-item .dim-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #e8e0f0;
+        }
+
+        .dim-item .dim-score {
+            font-size: 16px;
+            font-weight: 700;
+            color: #f0c96e;
+        }
+
+        .dim-bar-bg {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .dim-bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 1.5s ease;
+            width: 0%;
+        }
+
+        .dim-item .dim-desc {
+            font-size: 13px;
+            color: #9990b0;
+            line-height: 1.7;
+        }
+
+        /* 结果详情区块 */
+        .result-section {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 24px;
+            padding: 32px 24px;
+            margin: 20px 0;
+        }
+
+        .result-section h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .result-section h3 .sec-icon {
+            font-size: 24px;
+        }
+
+        .result-section p, .result-section li {
+            font-size: 15px;
+            color: #c0b8d5;
+            line-height: 1.8;
+        }
+
+        .result-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .result-section ul li {
+            padding: 6px 0;
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .result-section ul li::before {
+            content: '▸';
+            position: absolute;
+            left: 6px;
+            color: #f0c96e;
+        }
+
+        .tag-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .tag-group .tag {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            background: rgba(248,213,110,0.1);
+            border: 1px solid rgba(248,213,110,0.25);
+            color: #f0c96e;
+        }
+
+        /* 免责声明 */
+        .disclaimer-section {
+            margin: 40px 0 20px;
+            padding: 28px 24px;
+            background: rgba(255,255,255,0.03);
+            border: 1px dashed rgba(255,255,255,0.12);
+            border-radius: 18px;
+            text-align: center;
+        }
+
+        .disclaimer-section .disc-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .disclaimer-section h4 {
+            font-size: 15px;
+            color: #a09ab5;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .disclaimer-section p {
+            font-size: 13px;
+            color: #7a7490;
+            line-height: 1.9;
+        }
+
+        /* 重新测试按钮 */
+        .btn-restart {
+            display: block;
+            width: 100%;
+            max-width: 320px;
+            margin: 30px auto 60px;
+            padding: 16px 0;
+            border-radius: 50px;
+            font-size: 17px;
+            font-weight: 600;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #c0b3d9;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-restart:hover {
+            background: rgba(255,255,255,0.12);
+        }
+
+        /* 响应式 */
+        @media (max-width: 480px) {
+            .page-start h1 { font-size: 26px; }
+            .info-cards { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+            .info-card { padding: 14px 8px; }
+            .info-card .ic-num { font-size: 18px; }
+            .score-overview { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .question-card { padding: 28px 20px; }
+            .question-card .q-text { font-size: 17px; }
+            .result-section { padding: 24px 18px; }
+            .btn-start { padding: 16px 48px; font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ========== 首页 ========== -->
+    <div class="page-start" id="pageStart">
+        <div class="icon-top">🎯</div>
+        <h1>你适合做销售吗？</h1>
+        <p class="subtitle">3分钟测出你的销售潜力类型</p>
+
+        <div class="intro-box">
+            <h3>📊 本测评将从6个维度评估你的销售适配度</h3>
+            <div class="dimension-tags">
+                <span>💬 沟通表达力</span>
+                <span>💪 抗压承受力</span>
+                <span>🎯 主动目标感</span>
+                <span>❤️ 共情洞察力</span>
+                <span>🔥 影响说服力</span>
+                <span>⚡ 跟进执行力</span>
+            </div>
+            <p>做销售不只是"会说话"，更需要综合能力。<br>完成24道题，看看你属于哪一种销售潜力类型。</p>
+        </div>
+
+        <div class="info-cards">
+            <div class="info-card">
+                <div class="ic-icon">📝</div>
+                <div class="ic-num">24</div>
+                <div class="ic-label">道测评题</div>
+            </div>
+            <div class="info-card">
+                <div class="ic-icon">⏱️</div>
+                <div class="ic-num">3~5</div>
+                <div class="ic-label">分钟完成</div>
+            </div>
+            <div class="info-card">
+                <div class="ic-icon">📊</div>
+                <div class="ic-num">6</div>
+                <div class="ic-label">大维度分析</div>
+            </div>
+        </div>
+
+        <button class="btn-start" onclick="startQuiz()">✨ 开始测评</button>
+    </div>
+
+    <!-- ========== 测评页 ========== -->
+    <div class="page-quiz" id="pageQuiz">
+        <div class="progress-section">
+            <div class="progress-info">
+                <span class="dim-label" id="dimLabel">💬 沟通表达力</span>
+                <span class="q-count" id="qCount">1 / 24</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div id="questionArea"></div>
+
+        <div class="nav-buttons">
+            <button class="btn-prev" id="btnPrev" onclick="prevQuestion()" style="visibility:hidden;">← 上一题</button>
+            <button class="btn-next" id="btnNext" onclick="nextQuestion()" disabled>下一题 →</button>
+            <button class="btn-submit" id="btnSubmit" onclick="submitQuiz()" style="display:none;" disabled>🎯 查看我的结果</button>
+        </div>
+    </div>
+
+    <!-- ========== 加载页 ========== -->
+    <div class="page-loading" id="pageLoading">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">正在生成你的销售适配度报告...</div>
+        <div class="loading-steps">
+            <div class="step" style="animation-delay: 0.5s;">📊 正在计算6大维度得分...</div>
+            <div class="step" style="animation-delay: 1.5s;">🧠 正在分析你的销售潜力类型...</div>
+            <div class="step" style="animation-delay: 2.5s;">📋 正在生成个性化建议...</div>
+        </div>
+    </div>
+
+    <!-- ========== 结果页 ========== -->
+    <div class="page-result" id="pageResult"></div>
+
+</div>
+
+<script>
+// ==================== 题目数据 ====================
+const questions = [
+    // 维度1：沟通表达力（Q1-Q4）
+    {
+        id: 1,
+        dimension: '沟通表达力',
+        dimIcon: '💬',
+        text: '和不太熟的人交流时，我通常不会感到紧张或不自在。',
+        options: [
+            { text: '非常不符合', score: 1 },
+            { text: '比较不符合', score: 2 },
+            { text: '一般', score: 3 },
+            { text: '比较符合', score: 4 },
+            { text: '非常符合', score: 5 }
+        ]
+    },
+    {
+        id: 2,
+        dimension: '沟通表达力',
+        dimIcon: '💬',
+        text: '我能比较清楚地表达自己的想法，让对方容易理解我的意思。',
+        options: [
+            { text: '非常不符合', score: 1 },
+            { text: '比较不符合', score: 2 },
+            { text: '一般', score: 3 },
+            { text: '比较符合', score: 4 },
+            { text: '非常符合', score: 5 }
+        ]
+    },
+    {
+        id: 3,
+        dimension: '沟通表达力',
+        dimIcon: '💬',
+        text: '在多人场合中，我敢于主动发言或分享自己的观点。',
+        options: [
+            { text: '非常不符合', score: 1 },
+            { text: '比较不符合', score: 2 },
+            { text: '一般', score: 3 },
+            { text: '比较符合', score: 4 },
+            { text: '非常符合', score: 5 }
+        ]
+    },
+    {
+        id: 4,
+        dimension: '沟通表达力',
+        dimIcon: '💬',
+        text: '当别人说话时，我能耐心倾听，并准确理解对方的核心意思。',
+        options: [
+            { text: '非常不符合', score: 1 },
+            { text: '比较不符合', score: 2 },
+            { text: '一般', score: 3 },
+            { text: '比较符合', score: 4 },
+            { text: '非常符合', score: 5 }
+        ]
+    },
+    // 维度2：抗压承受力（Q5-Q8）
+    {
+        id: 5,
+        dimension: '抗压承受力',
+        dimIcon: '💪',
+        text: '即使被别人拒绝，我也能比较快调整好自己的状态。',
+        options: [
+            { text: '非常不符合', score: 1 },
+            { text: '比较不符合', score: 2 },
+            { text: '一般', score: 3 },
+            { text: '比较符合', score: 4 },
+            { text: '非常符合', score: 5 }
+        ]
+    },
+    {
+        id: 6,
+        dimension: '抗压承受力',
+        dimIcon: '💪',
+        text: '面对业绩目标或结果压力时，我通常不会轻易退缩或逃避。',
+        options: [
+            { text: '非常不符合', score: 1 },
+            { text: '比较不符合', score: 2 },
+            { text: '一般', score: 3 },
+            { text: '比较符合', score: 4 },
+            { text: '非常符合', score: 5 }
+        ]
+    },
+    {
+        id: 7,
+        dimension: '抗压承受力',
+        dimIcon: '💪',
+        text: '当工作中遇到困难或挫折，我不会因此否定自己的价值。',
+        options: [
+            { text: '非常不符合', score: 1 },
+            { text: '比较不符合', score: 2 },
+            { text: '一般', score: 3 },
+            { text: '比较符合', score: 4 },
+            { text: '非常符合', score: 5 }
+        ]
+    },
+    {
+        id: 8,
+        dimension: '抗压承受力',
+        dimIcon: '💪',
+        text: '在高强度或快节奏的工作环境下，我能保持相对稳定的情绪和表现。',
+        options: [
+            { text: '非常不符合', score: 1 },
+            { text: '比较不符合', score: 2 },
+            { text: '一般', score: 3 },
+            { text: '比较符合', score: 4 },
+            { text: '非常符合', score: 5 }
+        ]
+    },
+    // 维度3：主动目标感（Q9-Q12）
+    {
+        id: 9,
+        dimension: '主动目标感',
+        dimIcon: '🎯',
+        text: '如果我想达成一个目标，我通常会主动推进，而不是被动等待。',
+        options: [
+            { text: '非常不符合', score: 1 },
+            { text: '比较不符合', score: 2 },
+            { text: '一般', score: 3 },
+            { text: '比较符合', score: 4 },
+            { text: '非常符合', score: 5 }
+        ]
+    },
+    {
+        id: 10,
+        dimension: '主动目标感',
+        dimIcon: '🎯',
+        text: '我对"拿结果"这件事有比较强的内在驱动力，不喜欢做没有结果的事。',
+        options: [
+            { text: '非常不符合', score: 1 },
+            { text: '比较不符合', score: 2 },
+            { text: '一般', score: 3 },
+            { text: '比较符合', score: 4 },
+            { text: '非常符合', score: 5 }
+        ]
+    },
+    {
+        id: 11,
+        dimension: '主动目标感',
+        dimIcon: '🎯',
+        text: '当发现新的机会或资源时，我会主动争取，而不是犹豫观望。',
+        options: [
+            { text: '非常不符合', score: 1 },
+            { text: '比较不符合', score: 2 },
+            { text: '一般', score: 3 },
+            { text: '比较符合', score: 4 },
+            { text: '非常符合', score: 5 }
+        ]
+    },
+    {
+        id: 12,
+        dimension: '主动目标感',
+        dimIcon: '🎯',
+        text: '我习惯给自己设目标，并且会想办法实现，而不是空想。',
+        options: [
+            { text: '非常不符合', score: 1 },
+            { text: '比较不符合', score: 2 },
+            { text: '一般', score: 3 },
+            { text: '比较符合', score: 4 },
+            { text: '非常符合', score: 5 }
+        ]
+    },
+    // 维度4：共情洞察力（Q13-Q16）
+    {
+        id: 13,
+        dimension: '共情洞察力',
+        dimIcon: '❤️',
+        text: '和别人交流时，我能比较快地感受到对方真正在意的是什么。',
+        options: [
+            { text: '非常不符合', score: 1 },
+            { text: '比较不符合', score: 2 },
+            { text: '一般', score: 3 },
+            { text: '比较符合', score: 4 },
+            { text: '非常符合', score: 5 }
+        ]
+    },
+    {
+        id: 14,
+        dimension: '共情洞察力',
+        dimIcon: '❤️',
+        text: '我通常会先了解别人的需求，再提出建议或方案，而不是上来就推荐。',
+        options: [
+            { text: '非常不符合', score: 1 },
+            { text: '比较不符合', score: 2 },
+            { text: '一般', score: 3 },
+            { text: '比较符合', score: 4 },
+            { text: '非常符合', score: 5 }
+        ]
+    },
+    {
+        id: 15,
+        dimension: '共情洞察力',
+        dimIcon: '❤️',
+        text: '我能通过对方的语气、表情或行为，判断出他/她此刻的情绪状态。',
+        options: [
+            { text: '非常不符合', score: 1 },
+            { text: '比较不符合', score: 2 },
+            { text: '一般', score: 3 },
+            { text: '比较符合', score: 4 },
+            { text: '非常符合', score: 5 }
+        ]
+    },
+    {
+        id: 16,
+        dimension: '共情洞察力',
+        dimIcon: '❤️',
+        text: '在沟通中我善于提出好问题，引导对方说出自己的真实想法。',
+        options: [
+            { text: '非常不符合', score: 1 },
+            { text: '比较不符合', score: 2 },
+            { text: '一般', score: 3 },
+            { text: '比较符合', score: 4 },
+            { text: '非常符合', score: 5 }
+        ]
+    },
+    // 维度5：影响说服力（Q17-Q20）
+    {
+        id: 17,
+        dimension: '影响说服力',
+        dimIcon: '🔥',
+        text: '当我认可一件事时，我有能力让别人也愿意认真听我讲下去。',
+        options: [
+            { text: '非常不符合', score: 1 },
+            { text: '比较不符合', score: 2 },
+            { text: '一般', score: 3 },
+            { text: '比较符合', score: 4 },
+            { text: '非常符合', score: 5 }
+        ]
+    },
+    {
+        id: 18,
+        dimension: '影响说服力',
+        dimIcon: '🔥',
+        text: '我不排斥向别人推荐我认可的产品、服务或解决方案。',
+        options: [
+            { text: '非常不符合', score: 1 },
+            { text: '比较不符合', score: 2 },
+            { text: '一般', score: 3 },
+            { text: '比较符合', score: 4 },
+            { text: '非常符合', score: 5 }
+        ]
+    },
+    {
+        id: 19,
+        dimension: '影响说服力',
+        dimIcon: '🔥',
+        text: '朋友或同事在做重要决定时，经常会参考我的意见和建议。',
+        options: [
+            { text: '非常不符合', score: 1 },
+            { text: '比较不符合', score: 2 },
+            { text: '一般', score: 3 },
+            { text: '比较符合', score: 4 },
+            { text: '非常符合', score: 5 }
+        ]
+    },
+    {
+        id: 20,
+        dimension: '影响说服力',
+        dimIcon: '🔥',
+        text: '面对不同意见时，我能用有条理的方式说服对方，而不是争吵。',
+        options: [
+            { text: '非常不符合', score: 1 },
+            { text: '比较不符合', score: 2 },
+            { text: '一般', score: 3 },
+            { text: '比较符合', score: 4 },
+            { text: '非常符合', score: 5 }
+        ]
+    },
+    // 维度6：跟进执行力（Q21-Q24）
+    {
+        id: 21,
+        dimension: '跟进执行力',
+        dimIcon: '⚡',
+        text: '我做事情不是三分钟热度，能持续跟进直到拿到结果。',
+        options: [
+            { text: '非常不符合', score: 1 },
+            { text: '比较不符合', score: 2 },
+            { text: '一般', score: 3 },
+            { text: '比较符合', score: 4 },
+            { text: '非常符合', score: 5 }
+        ]
+    },
+    {
+        id: 22,
+        dimension: '跟进执行力',
+        dimIcon: '⚡',
+        text: '即使别人没有立刻回应我，我也愿意耐心地多次跟进。',
+        options: [
+            { text: '非常不符合', score: 1 },
+            { text: '比较不符合', score: 2 },
+            { text: '一般', score: 3 },
+            { text: '比较符合', score: 4 },
+            { text: '非常符合', score: 5 }
+        ]
+    },
+    {
+        id: 23,
+        dimension: '跟进执行力',
+        dimIcon: '⚡',
+        text: '我有比较好的时间管理和任务管理习惯，不容易遗漏重要事情。',
+        options: [
+            { text: '非常不符合', score: 1 },
+            { text: '比较不符合', score: 2 },
+            { text: '一般', score: 3 },
+            { text: '比较符合', score: 4 },
+            { text: '非常符合', score: 5 }
+        ]
+    },
+    {
+        id: 24,
+        dimension: '跟进执行力',
+        dimIcon: '⚡',
+        text: '对于需要多步骤、长周期才能完成的事情，我也能坚持做下去。',
+        options: [
+            { text: '非常不符合', score: 1 },
+            { text: '比较不符合', score: 2 },
+            { text: '一般', score: 3 },
+            { text: '比较符合', score: 4 },
+            { text: '非常符合', score: 5 }
+        ]
+    }
+];
+
+const dimensions = [
+    { name: '沟通表达力', icon: '💬', color: '#5b8ff9', questions: [0,1,2,3] },
+    { name: '抗压承受力', icon: '💪', color: '#5ad8a6', questions: [4,5,6,7] },
+    { name: '主动目标感', icon: '🎯', color: '#f8d56e', questions: [8,9,10,11] },
+    { name: '共情洞察力', icon: '❤️', color: '#ff7eb3', questions: [12,13,14,15] },
+    { name: '影响说服力', icon: '🔥', color: '#ff9f43', questions: [16,17,18,19] },
+    { name: '跟进执行力', icon: '⚡', color: '#a78bfa', questions: [20,21,22,23] }
+];
+
+// ==================== 状态管理 ====================
+let currentQ = 0;
+let answers = new Array(24).fill(null);
+
+// ==================== 页面切换 ====================
+function showPage(pageId) {
+    document.querySelectorAll('[id^="page"]').forEach(p => p.style.display = 'none');
+    document.getElementById(pageId).style.display = 'block';
+    window.scrollTo(0, 0);
+}
+
+function startQuiz() {
+    currentQ = 0;
+    answers = new Array(24).fill(null);
+    showPage('pageQuiz');
+    renderQuestion();
+}
+
+// ==================== 渲染题目 ====================
+function renderQuestion() {
+    const q = questions[currentQ];
+    const area = document.getElementById('questionArea');
+
+    // 找到当前维度
+    const dimIndex = Math.floor(currentQ / 4);
+    const dim = dimensions[dimIndex];
+
+    document.getElementById('dimLabel').innerHTML = `${dim.icon} ${dim.name}`;
+    document.getElementById('qCount').textContent = `${currentQ + 1} / 24`;
+    document.getElementById('progressFill').style.width = `${((currentQ + 1) / 24) * 100}%`;
+
+    let optionsHTML = '';
+    q.options.forEach((opt, i) => {
+        const selected = answers[currentQ] === opt.score ? 'selected' : '';
+        optionsHTML += `
+            <div class="option-btn ${selected}" onclick="selectOption(${currentQ}, ${opt.score}, this)">
+                <div class="opt-circle"></div>
+                <span>${opt.text}</span>
+            </div>
+        `;
+    });
+
+    area.innerHTML = `
+        <div class="question-card">
+            <div class="q-number">Q${currentQ + 1}｜${q.dimension}</div>
+            <div class="q-text">${q.text}</div>
+            <div class="options-group">${optionsHTML}</div>
+        </div>
+    `;
+
+    // 按钮状态
+    document.getElementById('btnPrev').style.visibility = currentQ === 0 ? 'hidden' : 'visible';
+
+    if (currentQ === 23) {
+        document.getElementById('btnNext').style.display = 'none';
+        document.getElementById('btnSubmit').style.display = 'inline-block';
+        document.getElementById('btnSubmit').disabled = answers[currentQ] === null;
+    } else {
+        document.getElementById('btnNext').style.display = 'inline-block';
+        document.getElementById('btnSubmit').style.display = 'none';
+        document.getElementById('btnNext').disabled = answers[currentQ] === null;
+    }
+}
+
+function selectOption(qIndex, score, el) {
+    answers[qIndex] = score;
+    el.parentElement.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+
+    if (currentQ === 23) {
+        document.getElementById('btnSubmit').disabled = false;
+    } else {
+        document.getElementById('btnNext').disabled = false;
+    }
+}
+
+function nextQuestion() {
+    if (currentQ < 23) {
+        currentQ++;
+        renderQuestion();
+    }
+}
+
+function prevQuestion() {
+    if (currentQ > 0) {
+        currentQ--;
+        renderQuestion();
+    }
+}
+
+// ==================== 提交并计算 ====================
+function submitQuiz() {
+    showPage('pageLoading');
+    setTimeout(() => {
+        calculateResult();
+    }, 3500);
+}
+
+function calculateResult() {
+    // 计算各维度分数
+    const dimScores = dimensions.map(dim => {
+        const total = dim.questions.reduce((sum, qi) => sum + (answers[qi] || 0), 0);
+        return total;
+    });
+
+    const totalScore = dimScores.reduce((a, b) => a + b, 0);
+
+    // 确定类型
+    let resultType;
+    if (totalScore >= 96) {
+        resultType = 'A';
+    } else if (totalScore >= 78) {
+        resultType = 'B';
+    } else if (totalScore >= 56) {
+        resultType = 'C';
+    } else {
+        resultType = 'D';
+    }
+
+    renderResult(totalScore, dimScores, resultType);
+}
+
+// ==================== 渲染结果 ====================
+function renderResult(totalScore, dimScores, type) {
+    const maxTotal = 120;
+    const percentage = Math.round((totalScore / maxTotal) * 100);
+
+    const typeData = {
+        A: {
+            icon: '🏆',
+            label: '高度适合',
+            labelBg: 'linear-gradient(135deg, #f8d56e, #e87461)',
+            title: '天生成交型',
+            subtitle: '你具备很强的销售潜质，天然适合做与人打交道、拿结果的工作。',
+            titleColor: '#f8d56e',
+            description: '你不仅敢于开口表达、承受拒绝，更重要的是你有目标感、推动力和持续跟进的能力。这些综合素质意味着你在销售工作中，有很大机会穿过前期最难的阶段，进入稳定成交状态。',
+            strengths: [
+                '不怕与陌生人沟通交流',
+                '有较强的结果导向和目标意识',
+                '能承受拒绝和业绩压力',
+                '敢于推进关系、促进成交',
+                '具备较强的行动力和执行力'
+            ],
+            warnings: [
+                '注意不要只顾推进，忽视客户的真实需求和感受',
+                '避免因为过度自信而降低倾听的质量',
+                '建议系统学习成交方法论，不要只靠感觉和经验'
+            ],
+            paths: ['高客单价销售', '顾问式销售', 'To B项目型销售', '教育培训销售', '私域高端转化', '团队管理/销售主管'],
+            action: '建议你建立标准销售流程：破冰 → 提问 → 挖需求 → 建立价值 → 处理异议 → 成交 → 跟进复购。系统化训练会让你从"能卖"变成"稳定成交"。'
+        },
+        B: {
+            icon: '🤝',
+            label: '比较适合',
+            labelBg: 'linear-gradient(135deg, #5ad8a6, #36cfc9)',
+            title: '顾问陪伴型',
+            subtitle: '你更适合"信任建立型销售"，用关系和专业赢得客户。',
+            titleColor: '#5ad8a6',
+            description: '你最大的优势不一定是强势推进，而是能让人信任你、愿意跟你聊、愿意听你的建议。这种特质在今天的销售环境里其实非常有价值——客户越来越反感硬推，更需要懂他们的人。',
+            strengths: [
+                '共情能力较强，容易理解客户',
+                '擅长倾听，能让人感到被尊重',
+                '容易建立信任关系',
+                '沟通方式相对自然、不令人反感',
+                '适合长期客户经营'
+            ],
+            warnings: [
+                '可能不够主动推进成交，容易"聊得好但不敢收口"',
+                '容易担心"太功利"而回避销售动作',
+                '需要加强目标管理和成交节奏感'
+            ],
+            paths: ['课程顾问', '美业/健康管理顾问', '社群销售转化', '保险/理财顾问', '服务型销售', '咨询式成交'],
+            action: '你最需要练习的是：邀约话术、成交推进、异议处理，以及"临门一脚"的推进能力。你已经有了好的基础，补上成交闭环就能出好业绩。'
+        },
+        C: {
+            icon: '🌱',
+            label: '有潜力',
+            labelBg: 'linear-gradient(135deg, #5b8ff9, #7c9cf5)',
+            title: '潜力成长型',
+            subtitle: '你不是不能做销售，而是还没有形成成熟的销售心态和能力结构。',
+            titleColor: '#5b8ff9',
+            description: '你可能会怕被拒绝、不太敢主动推进、容易在成交前犹豫、对"销售"两个字有一定心理负担。但这些都不是天生的问题，而是训练和认知的问题。很多优秀的销售，起步时也是你这个状态。',
+            strengths: [
+                '具备一定的基础沟通能力',
+                '有成长的空间和可能性',
+                '如果做自己认可的产品，状态会更好',
+                '可以通过系统训练快速提升',
+                '更适合从低压场景起步'
+            ],
+            warnings: [
+                '需要克服"怕被拒绝"的心理障碍',
+                '需要建立主动出击的行为习惯',
+                '需要从"帮助客户做选择"的角度理解销售'
+            ],
+            paths: ['门店/柜台销售', '社群转化', '内容成交', '熟人转介绍', '客服转销售', '低客单价产品销售'],
+            action: '建议你先从低压销售场景开始：先练提问和倾听，不急着强推；选择自己认可的产品；建立小目标，逐步积累成交信心。一步步来，你完全有机会成长为好的销售。'
+        },
+        D: {
+            icon: '🧩',
+            label: '适配度较低',
+            labelBg: 'linear-gradient(135deg, #a78bfa, #8b7fce)',
+            title: '支持协同型',
+            subtitle: '你的优势可能不在前线强推型销售，但你有其他同样有价值的能力。',
+            titleColor: '#a78bfa',
+            description: '从测评结果来看，你目前对前线销售岗位的适配度不高。这不代表你能力差，而是你的优势可能更多在"协调、服务、支持、运营"等方面。强迫自己做不适合的事，反而会消耗你的能量。',
+            strengths: [
+                '可能在细致、稳定、服务方面更有优势',
+                '适合需要耐心和条理的工作',
+                '如果做熟悉领域的产品，适配度会提高',
+                '可以从内容型、信任型销售切入',
+                '找到适合自己的方式比硬逼自己更重要'
+            ],
+            warnings: [
+                '不建议直接进入高压陌拜型销售岗位',
+                '如果仍想尝试销售，建议从私域和熟人开始',
+                '重点是找到匹配自己性格的成交方式'
+            ],
+            paths: ['客户成功', '售后服务', '运营支持', '商务助理', '内容营销', '品牌推广'],
+            action: '如果你仍然想尝试销售，建议你：做自己熟悉领域的产品、从低客单价开始、先做一对一咨询转化而不是陌生强推。不必强迫自己成为"狼性销售"，找到适合自己的成交方式更重要。'
+        }
+    };
+
+    const data = typeData[type];
+
+    // 维度评语
+    const dimComments = dimScores.map((score, i) => {
+        const dim = dimensions[i];
+        let level, comment;
+        if (score >= 17) {
+            level = '优秀';
+            comment = getHighComment(i);
+        } else if (score >= 13) {
+            level = '良好';
+            comment = getMidComment(i);
+        } else if (score >= 9) {
+            level = '一般';
+            comment = getLowComment(i);
+        } else {
+            level = '待提升';
+            comment = getVeryLowComment(i);
+        }
+        return { ...dim, score, level, comment };
+    });
+
+    // 构建结果页HTML
+    const resultHTML = `
+        <div class="result-header">
+            <div class="type-icon">${data.icon}</div>
+            <div class="type-label" style="background:${data.labelBg};color:#1a1a2e;">${data.label}</div>
+            <h2 style="color:${data.titleColor};">${data.title}</h2>
+            <p class="type-subtitle">${data.subtitle}</p>
+        </div>
+
+        <div class="score-overview">
+            <div class="score-card">
+                <div class="sc-value">${totalScore}</div>
+                <div class="sc-label">总分（满分120）</div>
+            </div>
+            <div class="score-card">
+                <div class="sc-value">${percentage}%</div>
+                <div class="sc-label">销售适配度</div>
+            </div>
+        </div>
+
+        <!-- 雷达图 -->
+        <div class="radar-section">
+            <h3>📊 六维能力雷达图</h3>
+            <div class="radar-chart">
+                <canvas id="radarCanvas" width="360" height="360"></canvas>
+            </div>
+        </div>
+
+        <!-- 维度详情 -->
+        <div class="dimension-details">
+            <h3>📋 各维度详细评分</h3>
+            ${dimComments.map((d, i) => `
+                <div class="dim-item">
+                    <div class="dim-header">
+                        <span class="dim-name">${d.icon} ${d.name}</span>
+                        <span class="dim-score">${d.score}/20 · ${d.level}</span>
+                    </div>
+                    <div class="dim-bar-bg">
+                        <div class="dim-bar-fill" style="background:${d.color};" data-width="${(d.score/20)*100}%"></div>
+                    </div>
+                    <div class="dim-desc">${d.comment}</div>
+                </div>
+            `).join('')}
+        </div>
+
+        <!-- 类型解读 -->
+        <div class="result-section">
+            <h3><span class="sec-icon">🔍</span>你的类型解读</h3>
+            <p>${data.description}</p>
+        </div>
+
+        <!-- 你的优势 -->
+        <div class="result-section">
+            <h3><span class="sec-icon">✅</span>你的优势特征</h3>
+            <ul>${data.strengths.map(s => `<li>${s}</li>`).join('')}</ul>
+        </div>
+
+        <!-- 需要注意 -->
+        <div class="result-section">
+            <h3><span class="sec-icon">⚠️</span>需要注意的地方</h3>
+            <ul>${data.warnings.map(w => `<li>${w}</li>`).join('')}</ul>
+        </div>
+
+        <!-- 适合的销售路径 -->
+        <div class="result-section">
+            <h3><span class="sec-icon">🛤️</span>适合你的方向</h3>
+            <div class="tag-group">
+                ${data.paths.map(p => `<span class="tag">${p}</span>`).join('')}
+            </div>
+        </div>
+
+        <!-- 行动建议 -->
+        <div class="result-section">
+            <h3><span class="sec-icon">🚀</span>你的下一步建议</h3>
+            <p>${data.action}</p>
+        </div>
+
+        <!-- 免责声明 -->
+        <div class="disclaimer-section">
+            <div class="disc-icon">🎭</div>
+            <h4>温馨提示</h4>
+            <p>
+                本测评工具仅供娱乐参考，不构成任何专业的职业规划或心理评估建议。<br>
+                测评结果基于你当前的自我认知和主观感受，可能与实际情况存在偏差。<br>
+                每个人的潜力都是多元且可成长的，测评结果不代表对你能力的最终定义。<br>
+                如有职业规划方面的专业需求，建议咨询专业的职业规划师或心理咨询师。<br><br>
+                🌟 请记住：没有"不适合"的人，只有"还没找到适合自己方式"的人。
+            </p>
+        </div>
+
+        <button class="btn-restart" onclick="restartQuiz()">🔄 重新测评</button>
+    `;
+
+    document.getElementById('pageResult').innerHTML = resultHTML;
+    showPage('pageResult');
+
+    // 动画：维度条
+    setTimeout(() => {
+        document.querySelectorAll('.dim-bar-fill').forEach(bar => {
+            bar.style.width = bar.dataset.width;
+        });
+    }, 300);
+
+    // 绘制雷达图
+    setTimeout(() => {
+        drawRadar(dimScores);
+    }, 500);
+}
+
+// ==================== 雷达图绘制 ====================
+function drawRadar(scores) {
+    const canvas = document.getElementById('radarCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const size = 360;
+    const center = size / 2;
+    const maxRadius = 130;
+    const levels = 4;
+
+    // 清空
+    ctx.clearRect(0, 0, size, size);
+
+    const labels = dimensions.map(d => d.icon + ' ' + d.name);
+    const n = labels.length;
+    const angleStep = (2 * Math.PI) / n;
+    const startAngle = -Math.PI / 2;
+
+    // 画背景网格
+    for (let l = 1; l <= levels; l++) {
+        const r = (maxRadius / levels) * l;
+        ctx.beginPath();
+        for (let i = 0; i <= n; i++) {
+            const angle = startAngle + angleStep * i;
+            const x = center + r * Math.cos(angle);
+            const y = center + r * Math.sin(angle);
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+    }
+
+    // 画轴线
+    for (let i = 0; i < n; i++) {
+        const angle = startAngle + angleStep * i;
+        ctx.beginPath();
+        ctx.moveTo(center, center);
+        ctx.lineTo(center + maxRadius * Math.cos(angle), center + maxRadius * Math.sin(angle));
+        ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+    }
+
+    // 画数据区域
+    const normalizedScores = scores.map(s => s / 20);
+    ctx.beginPath();
+    for (let i = 0; i <= n; i++) {
+        const idx = i % n;
+        const angle = startAngle + angleStep * idx;
+        const r = normalizedScores[idx] * maxRadius;
+        const x = center + r * Math.cos(angle);
+        const y = center + r * Math.sin(angle);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+
+    const gradient = ctx.createRadialGradient(center, center, 0, center, center, maxRadius);
+    gradient.addColorStop(0, 'rgba(248,213,110,0.25)');
+    gradient.addColorStop(1, 'rgba(232,116,97,0.15)');
+    ctx.fillStyle = gradient;
+    ctx.fill();
+
+    ctx.strokeStyle = 'rgba(248,213,110,0.8)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // 画数据点
+    for (let i = 0; i < n; i++) {
+        const angle = startAngle + angleStep * i;
+        const r = normalizedScores[i] * maxRadius;
+        const x = center + r * Math.cos(angle);
+        const y = center + r * Math.sin(angle);
+
+        ctx.beginPath();
+        ctx.arc(x, y, 5, 0, 2 * Math.PI);
+        ctx.fillStyle = '#f8d56e';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(248,213,110,0.5)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+    }
+
+    // 画标签
+    ctx.font = '13px -apple-system, sans-serif';
+    ctx.fillStyle = '#c0b8d5';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    for (let i = 0; i < n; i++) {
+        const angle = startAngle + angleStep * i;
+        const labelR = maxRadius + 30;
+        let x = center + labelR * Math.cos(angle);
+        let y = center + labelR * Math.sin(angle);
+
+        // 微调标签位置
+        if (i === 0) y -= 5;
+        if (i === 3) y += 5;
+
+        ctx.fillText(labels[i], x, y);
+    }
+}
+
+// ==================== 维度评语函数 ====================
+function getHighComment(dimIndex) {
+    const comments = [
+        '你的沟通表达能力很强，无论是和陌生人还是熟人交流都比较自如，具备做销售的基础沟通素质。',
+        '你有很好的抗压能力，面对拒绝和业绩压力能保持稳定，这是做销售非常关键的心理素质。',
+        '你有很强的目标感和主动性，不会等着别人安排，这种驱动力是优秀销售的核心特征。',
+        '你的共情洞察力很强，善于感知客户需求，这让你在建立信任和理解客户方面有天然优势。',
+        '你具备较强的影响力和说服力，能让别人愿意听你讲，也敢于推荐自己认可的东西。',
+        '你的跟进执行力很强，能持续追踪、不放弃，这种韧性在销售工作中非常有价值。'
+    ];
+    return comments[dimIndex];
+}
+
+function getMidComment(dimIndex) {
+    const comments = [
+        '你的沟通能力属于中上水平，基本表达没问题，但在面对复杂场景或强势客户时可能还需提升自信。',
+        '你有一定的抗压能力，但面对持续高压或连续拒绝时可能会出现情绪波动，需要建立更稳定的心态调节机制。',
+        '你有一定的目标意识，但有时可能会等一等、看一看，主动推进的力度还可以加强。',
+        '你能理解客户需求，但对深层情感和隐性需求的洞察还可以进一步提升。',
+        '你能向别人推荐产品或建议，但在说服力和影响力上还有提升空间，建议练习更有结构的表达。',
+        '你能跟进事情，但在节奏把控和长期坚持方面还可以更稳定，避免中途掉链子。'
+    ];
+    return comments[dimIndex];
+}
+
+function getLowComment(dimIndex) {
+    const comments = [
+        '你在沟通表达方面可能偏内向或不太习惯主动表达，建议从小场景开始练习，逐步建立开口的信心。',
+        '你对拒绝和压力较为敏感，建议重新理解"拒绝不等于否定你这个人"，培养更强的心理弹性。',
+        '你目前的主动性不太强，可能更习惯被安排和引导。做销售需要更多的自我驱动，建议先设小目标练习。',
+        '你在理解客户方面还有明显提升空间，建议多练习"提问+倾听"的技巧，不要急着给答案。',
+        '你可能对"推荐和推销"有一定的心理负担，建议转换视角——销售不是强推，而是帮客户做更好的选择。',
+        '你在持续跟进和执行方面需要加强，建议用工具（表格、提醒等）帮助自己建立跟进节奏。'
+    ];
+    return comments[dimIndex];
+}
+
+function getVeryLowComment(dimIndex) {
+    const comments = [
+        '你目前在沟通表达方面可能存在较大障碍，这会显著影响销售工作。建议先从日常交流开始刻意练习。',
+        '你对压力和拒绝的承受力目前较弱，高压销售环境可能不适合你当前的状态。建议从低压场景开始适应。',
+        '你目前偏被动，缺乏主动出击的习惯。如果想做销售，需要从根本上培养目标导向的行为模式。',
+        '你目前在客户洞察方面的能力较弱，容易"自说自话"。需要大量练习倾听和提问技巧。',
+        '你目前对"影响和说服别人"有较强的抗拒感，可能不太适合需要频繁推荐和促成的工作。',
+        '你在持续跟进方面有明显短板，容易中途放弃。这对需要长期经营的销售工作影响很大。'
+    ];
+    return comments[dimIndex];
+}
+
+// ==================== 重新测试 ====================
+function restartQuiz() {
+    currentQ = 0;
+    answers = new Array(24).fill(null);
+    showPage('pageStart');
+}
+</script>
+
+</body>
+</html>
